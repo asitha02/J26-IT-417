@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { postJSON } from "../api";
 import Consistency from "./Consistency";
 
@@ -31,10 +31,21 @@ export default function Generate() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+
+  useEffect(() => {
+    if (!loading) return undefined;
+
+    const timer = window.setInterval(() => {
+      setElapsedSeconds((seconds) => seconds + 1);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [loading]);
 
   async function run(event) {
     event.preventDefault();
     setLoading(true);
+    setElapsedSeconds(0);
     setError("");
     setResult(null);
     try {
@@ -113,14 +124,24 @@ export default function Generate() {
         </button>
         {lang === "si" && (
           <p className="generator-note">
-            Sinhala translation may take longer the first time while the translation model loads.
+            Sinhala translation can take a few minutes for longer results, especially on the first request.
           </p>
         )}
       </form>
 
       {loading && (
-        <div className="generator-status" role="status" aria-live="polite">
-          Creating your {selectedOutput.label.toLowerCase()}…
+        <div className="generator-status">
+          <p role="status" aria-live="polite">
+            Creating your {selectedOutput.label.toLowerCase()}…
+          </p>
+          <p className="generator-elapsed" aria-live="off">
+            Elapsed: {Math.floor(elapsedSeconds / 60)}:{String(elapsedSeconds % 60).padStart(2, "0")}
+          </p>
+          {lang === "si" && elapsedSeconds >= 30 && (
+            <p role="status" aria-live="polite">
+              Sinhala translation for longer content can take a few minutes. This request is still running.
+            </p>
+          )}
         </div>
       )}
       {error && <div className="generator-error" role="alert">{error}</div>}

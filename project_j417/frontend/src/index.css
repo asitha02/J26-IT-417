@@ -727,6 +727,14 @@ textarea::placeholder {
   background: #eff8f3;
 }
 
+.generator-status p {
+  margin: 0;
+}
+
+.generator-status p + p {
+  margin-top: 6px;
+}
+
 .generator-result {
   margin-top: 20px;
 }
