@@ -23,7 +23,7 @@ def _load():
 
 
 def translate_sentences(sentences: list[str], source: str = "en", target: str = "si",
-                        batch_size: int = 8) -> list[str]:
+                        batch_size: int = 4) -> list[str]:
     if not sentences:
         return []
     tok, model, device = _load()
@@ -38,7 +38,7 @@ def translate_sentences(sentences: list[str], source: str = "en", target: str = 
                   padding=True, truncation=True, max_length=200).to(device)
         with torch.no_grad():
             out = model.generate(**enc, forced_bos_token_id=target_id,
-                                 num_beams=4, max_new_tokens=256)
+                                 num_beams=1, max_new_tokens=256)
         for i, text in zip(idx, tok.batch_decode(out, skip_special_tokens=True)):
             results[i] = text
     return results
