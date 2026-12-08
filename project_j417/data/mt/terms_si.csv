@@ -1,0 +1,44 @@
+en,si
+machine learning,යන්ත්‍ර ඉගෙනීම
+neural network,ස්නායු ජාලය
+algorithm,ඇල්ගොරිතමය
+dataset,දත්ත කුලකය
+training data,පුහුණු දත්ත
+model,ආකෘතිය
+overfitting,අධිගැලපීම
+supervised learning,අධීක්ෂිත ඉගෙනීම
+unsupervised learning,අධීක්ෂණය රහිත ඉගෙනීම
+accuracy,නිරවද්‍යතාව
+network,ජාලය
+router,රවුටරය
+switch,ස්විචය
+firewall,ෆයර්වෝලය
+IP address,IP ලිපිනය
+protocol,ප්‍රොටෝකෝලය
+packet,පැකට්ටුව
+bandwidth,කලාප පළල
+server,සේවාදායකය
+database,දත්ත සමුදාය
+table,වගුව
+primary key,ප්‍රාථමික යතුර
+foreign key,විදේශ යතුර
+query,විමසුම
+index,සූචිය
+transaction,ගනුදෙනුව
+normalization,සාමාන්‍යකරණය
+backup,උපස්ථය
+knowledge base,දැනුම් පදනම
+traffic,ජාල ගමනාගමනය
+network traffic,ජාල ගමනාගමනය
+redundancy,අතිරික්තතාව
+latency,ප්‍රමාදය
+gradient,ග්‍රේඩියන්ට්
+gradient descent,ග්‍රේඩියන්ට් ඩිසෙන්ට්
+loss function,අලාභ ශ්‍රිතය
+backpropagation,පසුපසට ප්‍රචාරණය
+learning rate,ඉගෙනීමේ වේගය
+hyperparameter,අධි පරාමිතිය
+validation set,වලංගු කිරීමේ කට්ටලය
+test set,පරීක්ෂණ කට්ටලය
+regularization,නියාමනය
+key people,ප්‍රධාන පුද්ගලයින්

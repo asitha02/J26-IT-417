@@ -16,7 +16,7 @@ class LLMProviderError(RuntimeError):
 
 
 def complete(prompt: str, system: str = "", max_tokens: int = 1500) -> str:
-    if not LLM_API_KEY:
+    if not LLM_API_KEY or LLM_API_KEY.startswith("<") and LLM_API_KEY.endswith(">"):
         raise LLMConfigurationError("LLM_API_KEY is not configured.")
     if not LLM_MODEL:
         raise LLMConfigurationError("LLM_MODEL is not configured.")

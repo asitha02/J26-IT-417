@@ -12,13 +12,10 @@ MIN_UNIT_CHARS = int(os.getenv("MIN_UNIT_CHARS", "15"))
 
 SIM_THRESHOLD = float(os.getenv("SIM_THRESHOLD", "0.85"))
 
-LLM_API_KEY = os.getenv("LLM_API_KEY")
-LLM_MODEL = os.getenv("LLM_MODEL")
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
+LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
+LLM_MODEL = os.getenv("LLM_MODEL", "").strip()
 
 NLLB_MODEL = os.getenv("NLLB_MODEL", "facebook/nllb-200-distilled-600M")
 CONSISTENCY_MODEL = os.getenv("CONSISTENCY_MODEL", "sentence-transformers/LaBSE")
 CONSISTENCY_THRESHOLD = float(os.getenv("CONSISTENCY_THRESHOLD", "0.70"))
-
-LLM_PROVIDER = os.getenv("LLM_PROVIDER", "anthropic")
-LLM_API_KEY = os.getenv("LLM_API_KEY")
-LLM_MODEL = os.getenv("LLM_MODEL")
