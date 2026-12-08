@@ -52,6 +52,14 @@ def fix_sinhala_text(text: str, log=None) -> str:
     t = re.sub(r",\s*(?=\[kb_)", ". ", t)               # "..., [kb_1]" -> "... . [kb_1]" handled below
     t = re.sub(r"\.\s*\.\s*(?=\[kb_)", ". ", t)
     t = re.sub(r"\*\*\s*(.+?)\s*\*\*[ \t]*", lambda m: f"**{m.group(1).strip()}** ", t)  # tidy bold spans
+    # ---- safe punctuation / invisible-character clean-up (v2) ----
+    t = re.sub("[\u200B\u200C\uFEFF\u00AD]", "", t)               # zero-width junk, BOM, soft hyphen
+    t = re.sub(f"(?<!{HAL})\u200D", "", t)                           # a ZWJ is only valid right after a virama
+    t = t.replace("\uFF0C", ",").replace("\u3002", ".")              # full-width , and . -> normal
+    t = re.sub(r"[ \t]+([,.;:!?])(?!\.\.)", r"\1", t)                        # no space before punctuation
+    t = re.sub(r"([,;:!?])\1+", r"\1", t)                            # ",," ";;" "!!" -> single
+    t = re.sub(r"(?<!\.)\.\.(?!\.)", ".", t)                          # ".." -> "." (a real "..." is kept)
+    t = re.sub(r"([.!?])\s*,", r"\1", t)                             # ".," or "?," -> "." / "?"
     t = re.sub(r"[ \t]{2,}", " ", t)
     return t
 
@@ -80,4 +88,8 @@ if __name__ == "__main__":
     assert "වලින් රටා" in out and "ජාලයක් යනු" in out and "IP ලිපිනය යනු" in out and "එක් රවුටරයක්" in out
     assert "යන්ත්‍ර" in out and "ක්ෂේත්‍රයකි" in out and "සංඛ්‍යා" in out and "අවශ්‍ය" in out
     assert ",." not in out and "බව. [kb_00033]" in out
+    messy = "ජාලය  යනු ,, දත්ත ..සමූහයකි . [kb_1]\u200B ඒ\u200Dක ගනී ; නැහැ ." 
+    fixed = fix_sinhala_text(messy)
+    assert " ," not in fixed and ",," not in fixed and "\u200B" not in fixed and "ඒක" in fixed, fixed
+    assert fix_sinhala_text("a ... b") == "a ... b"
     print("\nself-test passed")

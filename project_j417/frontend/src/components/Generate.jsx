@@ -57,6 +57,37 @@ export default function Generate() {
     }
   }
 
+  async function downloadPdf() {
+    if (!result) return;
+    setError("");
+    try {
+      const response = await fetch(
+        `/export/generated.pdf?output_type=${encodeURIComponent(result.output_type)}&language=${encodeURIComponent(result.language)}`
+      );
+      if (!response.ok) {
+        let message = "The PDF could not be downloaded.";
+        try {
+          const data = await response.json();
+          message = data.detail || message;
+        } catch {
+          // Keep the fallback message.
+        }
+        throw new Error(message);
+      }
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${result.output_type}_${result.language}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+
   const selectedOutput = OUTPUT_TYPES.find((output) => output.value === type);
   const resultOutput = result
     ? OUTPUT_TYPES.find((output) => output.value === result.output_type)
@@ -160,9 +191,14 @@ export default function Generate() {
                 {result.language === "si" ? "සිංහල" : "English"}
               </h3>
             </div>
-            <span className="generator-source-count">
-              {result.kb_ids?.length ?? 0} source items
-            </span>
+            <div className="generator-result-actions">
+              <button className="generator-download" type="button" onClick={downloadPdf}>
+                Download PDF
+              </button>
+              <span className="generator-source-count">
+                {result.kb_ids?.length ?? 0} source items
+              </span>
+            </div>
           </div>
 
           <pre className={"generator-output" + (result.language === "si" ? " sinhala" : "")}>

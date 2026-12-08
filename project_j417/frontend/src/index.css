@@ -752,6 +752,30 @@ textarea::placeholder {
   font-size: 19px;
 }
 
+.generator-result-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.generator-download {
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid #c4d7d0;
+  border-radius: 8px;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.generator-download:hover {
+  border-color: #9ebfb5;
+  background: #dfeee8;
+}
+
 .generator-source-count {
   flex: 0 0 auto;
 }
@@ -939,6 +963,11 @@ textarea::placeholder {
 
   .generator-result-heading {
     align-items: flex-start;
+  }
+
+  .generator-result-actions {
+    align-items: flex-end;
+    flex-direction: column-reverse;
   }
 
   .generator-source-count {

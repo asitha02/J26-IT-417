@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from pymongo.errors import PyMongoError
 
 from app.api.routes import generate as generate_route
+from app.api.routes import export as export_route
 from app.services import llm
 from app.services import translator
 from app.services.llm import LLMConfigurationError, LLMProviderError
@@ -190,6 +191,28 @@ class GenerateApiTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 503)
         self.assertIn("MongoDB became unavailable", response.json()["detail"])
+
+
+class ExportApiTests(unittest.TestCase):
+    def test_generated_pdf_download(self):
+        database = Mock()
+        database.generated_content.find_one.return_value = {
+            "output_type": "summary",
+            "language": "si",
+            "content": "පරිගණක ජාලය සංකල්පයක්.",
+        }
+        client = TestClient(app)
+
+        with patch.object(export_route, "require_db", return_value=database):
+            response = client.get(
+                "/export/generated.pdf",
+                params={"output_type": "summary", "language": "si"},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["content-type"], "application/pdf")
+        self.assertIn("attachment", response.headers["content-disposition"])
+        self.assertTrue(response.content.startswith(b"%PDF"))
 
 
 if __name__ == "__main__":
